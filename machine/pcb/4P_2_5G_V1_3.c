@@ -23,10 +23,13 @@ __code const struct machine machine = {
  .phys_to_log_port = {4, 5, 6, 7, 0, 0, 0, 0, 0},
  .is_sfp= {0, 0, 0, 0, 0, 0, 0, 0, 0},
  .reset_pin = GPIO_NA,
- .high_leds = { .mux = LED_27 | LED_29, .enable = LED_28_SYS | LED_29 },
+ .high_leds =  { .mux = LED_27 | LED_29, .enable = LED_28_SYS | LED_29 }, 
+   /* single red SYS LED: solid while powered, PoE-in or Type-C */
  .port_led_set = { 0, 0, 0, 0, 0, 0, 0, 0, 0},
  .led_sets = {
-  { /* all ports, both LED channels: any-speed LINK + ACT */
+  { /* RJ45 ports (D8/D11/D13/D16): single Green LED per port,
+       all flash once upon boot,
+       any-speed LINK solid, ACT blink */
    0x017f, 0x017f,
    0x017f, 0x017f,
   }, {
